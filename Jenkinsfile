@@ -34,7 +34,7 @@ pipeline {
 
         stage('SonarQube Scan') {
             steps {
-                withSonarQubeEnv('sonarqube-local') {
+                withSonarQubeEnv('sonarqube-odentis') {
                     withCredentials([string(credentialsId: 'sonarqube-odentis-token', variable: 'SONAR_TOKEN')]) {
                         sh 'sonar-scanner -Dsonar.token="$SONAR_TOKEN"'
                     }
