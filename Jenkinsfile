@@ -1,6 +1,6 @@
 pipeline {
     agent {
-        label 'jenkins-agent' // Ajusta este label al que usa restaurante-smart-jenkins-agent en tu Jenkins
+        label 'flutter-agent'
     }
 
     environment {
@@ -34,8 +34,10 @@ pipeline {
 
         stage('SonarQube Scan') {
             steps {
-                withSonarQubeEnv('SonarQubeLocal') {
-                    sh 'sonar-scanner'
+                withSonarQubeEnv('sonarqube-local') {
+                    withCredentials([string(credentialsId: 'sonarqube-odentis-token', variable: 'SONAR_TOKEN')]) {
+                        sh 'sonar-scanner'
+                    }
                 }
             }
         }
