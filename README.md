@@ -56,3 +56,4 @@ El almacenamiento actual es local al dispositivo; no hay backend ni
 sincronización remota. Si se despliega con datos clínicos reales en red, se
 requiere integrar un backend con autenticación, control de acceso basado en
 roles y cumplimiento de la normativa aplicable.
+# odentis
